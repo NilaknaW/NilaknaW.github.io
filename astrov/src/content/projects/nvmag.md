@@ -2,7 +2,7 @@
 title: "Nitrogen-Vacancy Center Magnetometry"
 category: "Articles"
 order: 4
-image: "/assets/markdown/npu/nv-cover.png"
+image: "/assets/markdown/nvmag/nv-cover.png"
 legacyPath: ""
 ---
 
@@ -15,7 +15,7 @@ The two unpaired electrons from the donor and the nitrogen form a spin-triplet g
 NV centers in diamond provide a practical method for quantum sensing, particularly for magnetometry [1,2]. NV center magnetometry has been applied in several sensing applications, including voltage and current sensing [4], temperature sensing [5,6], and measurements such as photonic spin density [7]. More importantly for magnetic sensing applications, NV center magnetometry can be used to detect external AC and DC magnetic fields.
 
 <p align="center">
-<img src="/assets/markdown/wot/nvmag/nvcenter.png" width="40%">
+<img src="/assets/markdown/nvmag/nvcenter.png" width="40%">
 </p>
 <i>Figure 1: Nitrogen-vacancy (NV) center in the diamond lattice. The substitutional nitrogen atom is labelled N , the adjacent vacant lattice site is labelled V , and the line connecting them defines the NV axis.</i>
 
@@ -83,7 +83,7 @@ It can then return to the ground state by spin-conserving radiative decay, produ
 This ISC is more likely for the $m_s=\pm1$ states than for $m_s=0$, so the fluorescence is lower when the NV population is in $m_s=\pm1$. Therefore, when a resonant microwave field drives the transition from $m_s=0$ to $m_s=\pm1$, a dip in photoluminescence is observed and can be used to recover the applied field. [1,2]
 
 <p align="center">
-<img src="/assets/markdown/wot/nvmag/energy.png" width="40%">
+<img src="/assets/markdown/nvmag/energy.png" width="40%">
 </p>
 <i>Figure 2: Energy-state transitions of the NV- center showing optical excitation, photoluminescence, intersystem crossing, and Zeeman-split ODMR transitions.</i>
 
