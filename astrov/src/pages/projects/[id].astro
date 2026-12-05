@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import Icon from "../../components/Icon.astro";
+import ReaderNavigation from "../../components/ReaderNavigation.astro";
 import "katex/dist/katex.min.css";
 
 export async function getStaticPaths() {
@@ -26,14 +26,8 @@ const { Content } = await render(project);
     `${project.data.title}: project notes and technical details by Nilakna Warushavithana.`
   }
 >
-  <div class="reader-toolbar">
-    <a class="text-button all-projects" href="/projects/">
-      <Icon name="arrow_back" />
-      All projects
-    </a>
-    <span>{project.data.title}</span>
-  </div>
-  <div class="reader-background">
+  <div class="reader-layout">
+    <ReaderNavigation currentId={project.id} />
     <article class="markdown" data-reader-content>
       <Content />
     </article>

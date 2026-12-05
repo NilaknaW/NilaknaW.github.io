@@ -4,6 +4,13 @@ A static Astro version of the active Flutter website in `../nilaknaw`, preservin
 
 Astro generates ordinary HTML, CSS, and a little JavaScript. There is no server, database, React, or Flutter runtime to deploy. Markdown is well suited to the descriptions, so it stays editable as Markdown and is rendered during the build, including tables and equations.
 
+## Update
+
+```sh
+npm run build
+```
+Copy astrov/dist. into root and commit. 
+
 ## Run locally
 
 Install **Node.js 24 LTS** (the system's older Node 20 will not run this Astro version), then:

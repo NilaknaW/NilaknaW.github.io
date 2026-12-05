@@ -1,0 +1,39 @@
+---
+import { getProjectGroups } from "../lib/project-groups";
+import data from "../data/site.json";
+
+interface Props {
+  currentId: string;
+}
+const { currentId } = Astro.props;
+const groups = await getProjectGroups();
+---
+
+<nav class="reader-navigation" aria-label="Reader navigation">
+  {groups
+    .filter((group) => group.projects.length)
+    .map((group) => (
+      <section class="reader-navigation-group">
+        <h2>
+          <a href={`/projects/#${group.id}`}>{group.title}</a>
+        </h2>
+        <ul>
+          {group.projects.map((project) => (
+            <li>
+              <a
+                href={`/projects/${project.id}/`}
+                aria-current={project.id === currentId ? "page" : undefined}
+              >
+                {project.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  {data.awards.length > 0 && (
+    <a class="reader-achievements" href="/projects/#achievements">
+      Achievements
+    </a>
+  )}
+</nav>

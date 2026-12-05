@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getProjectGroups } from "../../lib/project-groups";
 import Layout from "../../layouts/Layout.astro";
 import data from "../../data/site.json";
 
-const projects = (await getCollection("projects")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const categories = ["Projects", "Posts", "Articles"];
+const groups = await getProjectGroups();
+const projects = groups.flatMap((group) => group.projects);
 const legacyLinks = Object.fromEntries(
   projects
     .filter((p) => p.data.legacyPath)
@@ -20,23 +18,20 @@ const legacyLinks = Object.fromEntries(
   description="Explore engineering projects, research articles and technical notes by Nilakna Warushavithana, from analog IC design to embedded systems and robotics."
 >
   <div id="projects-grid">
-    {categories.map((category, index) => (
-      <section class="project-section section">
-        {index === 0 ? <h1>{category}</h1> : <h2>{category}</h2>}
+    {groups.map((group, index) => (
+      <section id={group.id} class="project-section section">
+        {index === 0 ? <h1>{group.title}</h1> : <h2>{group.title}</h2>}
         <div class:list={["project-grid", { "compact-grid": index > 0 }]}>
-          {projects
-            .filter((p) => p.data.category === category)
-            .slice().reverse()
-            .map((project) => (
-              <a class="project-tile" href={`/projects/${project.id}/`}>
-                <img src={project.data.image} alt="" loading="lazy" />
-                <span>{project.data.title}</span>
-              </a>
-            ))}
+          {group.projects.map((project) => (
+            <a class="project-tile" href={`/projects/${project.id}/`}>
+              <img src={project.data.image} alt="" loading="lazy" />
+              <span>{project.data.title}</span>
+            </a>
+          ))}
         </div>
       </section>
     ))}
-    <section class="section awards">
+    <section id="achievements" class="section awards">
       <h2>Competition Achievements</h2>
       <div class="project-grid award-grid">
         {data.awards.map((award) => (

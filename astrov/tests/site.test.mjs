@@ -253,7 +253,10 @@ test("all project cards and static readers work with local images, tables, and e
     }
     if (project.id === "lti")
       assert.ok((await page.locator(".katex-display").count()) >= 12);
-    await page.getByRole("link", { name: "All projects", exact: true }).click();
+    await page
+      .getByRole("navigation", { name: "Reader navigation" })
+      .getByRole("link", { name: "Projects", exact: true })
+      .click();
     await page.locator("#projects-grid").waitFor();
   }
   await page.context().close();

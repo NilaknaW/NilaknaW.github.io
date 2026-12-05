@@ -692,36 +692,61 @@ main:focus {
   margin-top: 4px;
 }
 /* Project reader and rendered Markdown. */
-.reader-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 8px 16px;
-  min-height: 57px;
-  border-bottom: 1px solid #79747e33;
+.reader-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: calc(100vh - var(--bar-height));
+  background: #fff;
 }
-.reader-toolbar .text-button {
-  flex-shrink: 0;
+.reader-navigation {
+  position: sticky;
+  top: var(--bar-height);
+  align-self: start;
+  max-height: calc(100dvh - var(--bar-height));
+  overflow-y: auto;
+  padding: 32px 24px;
+  border-right: 1px solid #e8e8e8;
 }
-.reader-toolbar > span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.reader-navigation-group + .reader-navigation-group,
+.reader-achievements {
+  margin-top: 24px;
 }
-.reader-background {
-  background: #f7faf9;
-  padding: 32px;
-  min-height: calc(100vh - 137px);
+.reader-navigation h2,
+.reader-achievements {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.reader-navigation ul {
+  list-style: none;
+  padding: 8px 0 0;
+}
+.reader-navigation a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.reader-navigation li a {
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #616161;
+  overflow-wrap: anywhere;
+}
+.reader-navigation a:hover,
+.reader-navigation a:focus-visible,
+.reader-navigation a[aria-current="page"] {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .markdown {
+  width: 100%;
+  min-width: 0;
   max-width: 920px;
   margin: 0 auto;
   padding: 48px;
-  border: 1px solid #e0ebe8;
-  border-radius: 16px;
-  background: #fff;
   font-size: 16px;
-  line-height: 1.2;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .markdown > :first-child {
@@ -823,8 +848,8 @@ main:focus {
   position: relative;
   display: inline-block;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  /* overflow-x: auto;
+  overflow-y: hidden; */
   vertical-align: middle;
   letter-spacing: normal;
 }
@@ -1010,15 +1035,18 @@ main:focus {
   }
 }
 @media (max-width: 599px) {
-  .reader-background {
-    padding: 16px 12px;
+  .reader-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reader-navigation {
+    position: static;
+    max-height: 240px;
+    padding: 20px;
+    border-right: 0;
+    border-bottom: 1px solid #e8e8e8;
   }
   .markdown {
     padding: 20px;
-  }
-  .reader-toolbar {
-    gap: 8px;
-    padding: 8px;
   }
   .tools {
     gap: 8px;
